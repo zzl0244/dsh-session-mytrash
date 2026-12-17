@@ -85,6 +85,16 @@ The plugin only touches **one inserted row in its own `cordis.patch.yml`** (id
 
 ⚠️ **Host-side changes need a DSH restart**; client-side changes arrive through HMR.
 
+
+### LAN install (read-only package repository on the NAS)
+
+On the same LAN you can pull the prebuilt package straight from the read-only repository on
+the NAS (**no GitHub, no npm** involved):
+
+```bash
+dsh plugin --profile web add http://192.168.2.108:8901/dsh-session-mytrash-0.2.0.tgz
+```
+
 ## Interface (client half)
 
 - **Sidebar footer button** (`sidebar.footer.action` slot): wide mode shows "Trash" with the

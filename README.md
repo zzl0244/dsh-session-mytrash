@@ -85,6 +85,15 @@ name `dsh-session-mytrash`），**不改** profile 的 `cordis.patch.yml`。
 
 ⚠️ **宿主改动需重启 DSH 才生效**；客户端改动走 HMR，免重启。
 
+
+### 局域网直连（NAS 包仓库，不需要外网）
+
+同一局域网内可以直接从 NAS 上的只读包仓库拉预编译包（**不碰 GitHub、不碰 npm**）：
+
+```bash
+dsh plugin --profile web add http://192.168.2.108:8901/dsh-session-mytrash-0.2.0.tgz
+```
+
 ## 界面（客户端半边）
 
 - **侧栏 footer 按钮**（`sidebar.footer.action` 槽位）：宽态是「回收站」+ 官方垃圾桶图标，
