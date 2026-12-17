@@ -1,0 +1,29 @@
+# dsh-session-mytrash bundle patch · v2
+# 作为 profile bundle 层应用（package.json 的 `dsh.bundle.patch` 字段）。
+# 只做一行 insert，不改 profile 的 cordis.patch.yml。
+#
+# node 半边（exports "."）跑在宿主进程里：
+#   · 台账：$DSH_HOME/session-mytrash.json（原子写 + 跨进程锁 + 损坏备份）
+#   · 路由：/dsh-session-mytrash/{list,config,inspect,trash,adopt,restore,discard,cancel,purge,empty,refresh,retention}
+#   · 两个定时器：pending 空闲轮询（completePending）、到期/宽限期清扫
+#   · 监听 `session-handoff-lite/handoff-completed` ⇒ 旧会话自动入站
+#
+# ⚠️ webServer **不在 inject 里**：headless / test profile 没有它，写成硬依赖
+#    会让插件永远 pending。路由走运行时多路取值 + 退避重试；注册失败时
+#    自动清扫会被禁用（不在无 UI 的情况下静默删除）。
+- insert:
+    - id: session-mytrash
+      name: 'dsh-session-mytrash'
+      config:
+        # 默认保留期（天）。可自定义；null = 永久保留；**禁止 0**。
+        retentionDays: 14
+        # pending 空闲轮询间隔（秒）：只做 pending → completePending 这一件事。
+        pollIntervalSeconds: 5
+        # 到期 / 宽限期清扫间隔（分钟）。
+        sweepIntervalMinutes: 60
+        # 交接完成后旧会话自动入站（默认开）。
+        autoTrashOnHandoff: true
+        # 到期后的反悔窗口（小时）；0 = 到期即删。
+        graceHours: 24
+        # 单轮清扫最多处理的条目数（超过则分多轮，避免时钟前跳批量真删）。
+        maxPurgePerSweep: 20

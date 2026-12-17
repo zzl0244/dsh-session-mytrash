@@ -1,0 +1,33 @@
+MIT License
+
+Copyright (c) 2026 zzl0244
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+本插件的以下文件改编自 better-dsh-session-deletetool（MIT License）
+Copyright (c) 2026 陆知辰 (Lzcdebear)
+https://github.com/Lzcdebear/better-dsh-session-deletetool
+
+  - pkg/lib/remove-session.js —— 单会话真删链
+  - pkg/lib/family.js        —— 会话家族发现（子智能体血统 + fork 派生独立对话）
+  - pkg/lib/http-guard.js    —— 路由同源门禁
+
+这些文件的源码头各自附有完整的 MIT 许可文本与版权行。

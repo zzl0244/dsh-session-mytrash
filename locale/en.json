@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session trash",
+    "description": "Move sessions into a separate trash with a configurable retention period (14 days by default); expired entries enter a grace window before permanent deletion. A session that finished a handoff is trashed automatically."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "dsh-session-mytrash",
+  "version": "0.2.0",
+  "description": "Session trash bin for DSH: move sessions into an independent ledger with a configurable retention period, a grace window before permanent deletion, automatic adoption after a session handoff, and manual restore.",
+  "license": "MIT",
+  "author": "zzl0244",
+  "homepage": "https://github.com/zzl0244/dsh-session-mytrash",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zzl0244/dsh-session-mytrash.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zzl0244/dsh-session-mytrash/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "dsh",
+    "dsh-plugin",
+    "session",
+    "trash",
+    "cleanup"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "LICENSE",
+    "README.md",
+    "README.en.md"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.3.0-rc.1 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}
