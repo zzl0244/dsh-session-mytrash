@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-mytrash",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Session trash bin for DSH: move sessions into an independent ledger with a configurable retention period, a grace window before permanent deletion, automatic adoption after a session handoff, and manual restore.",
   "license": "MIT",
   "author": "zzl0244",
