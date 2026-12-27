@@ -210,6 +210,14 @@ Key corrections:
 
 So "delete now" in the panel and the expiry sweep both work on their own.
 
+## DSH 0.4.0 compatibility (2026-12-27)
+
+- **No private API dependency**: `remove-session.js` no longer calls the JSONL backend's private `sessionPersistence.locate()`; it uses the public `stat(id).location.path` (`SessionPersistenceSnapshot.location`, available since 0.3.0). A failed lookup still fails fast and changes no state.
+- **Leftover directory cleanup**: when the session record is already gone, the ledger's new `artifactDirectory` field (captured at adoption time from the public location) locates the leftover directory; it is removed only when the directory name equals the session id. Older ledgers without the field are treated as idempotent `not-found`.
+- `sanitizeEntry()` keeps `artifactDirectory` (empty string by default); the ledger version stays 2 and remains backward compatible.
+- `engines.dsh`: `>=0.3.0-rc.1 <0.5.0-0`; version `0.2.2 → 0.2.3`.
+- Verified: `node --test test/*.test.mjs` **38/38** (fixtures moved to `stat().location`; added G10d/G10e/G10f).
+
 ## License
 
 MIT. `remove-session.js` / `family.js` / `http-guard.js` are adapted from

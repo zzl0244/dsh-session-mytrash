@@ -195,6 +195,14 @@ MIT 出处说明中提及出处，所有删除动作都通过 DSH 官方服务�
 
 因此面板的「立即删除」与到期清理都能独立工作，无需任何外部删除插件。
 
+## DSH 0.4.0 兼容（2026-12-27）
+
+- **去掉私有 API 依赖**：`remove-session.js` 不再调用 JSONL 后端的私有 `sessionPersistence.locate()`，改用公开的 `stat(id).location.path`（`SessionPersistenceSnapshot.location`，0.3.0 起即存在）；定位失败仍 fail-fast，不动任何状态。
+- **残留目录清理**：会话记录已先消失时，改用台账新字段 `artifactDirectory`（入站时由公开 location 取得）定位残留目录；仅当目录名等于会话 id 时才删，防止陈旧/异常台账误删别的目录。旧台账没有该字段 ⇒ 按 `not-found` 幂等处理。
+- 台账 `sanitizeEntry()` 保留 `artifactDirectory`（缺省空串），版本仍为 2，向后兼容。
+- `engines.dsh`：`>=0.3.0-rc.1 <0.5.0-0`；版本 `0.2.2 → 0.2.3`。
+- 验证：`node --test test/*.test.mjs` **38/38**（fixtures 改用 `stat().location`，新增 G10d/G10e/G10f）。
+
 ## 许可
 
 MIT。本插件的 `remove-session.js` / `family.js` / `http-guard.js` 改编自

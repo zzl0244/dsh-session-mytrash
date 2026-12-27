@@ -40,7 +40,7 @@ test("契约 · 其余模块导出齐全", () => {
 			"trustedHostList", "trustedAuthority", "tokenMatches", "sameOrigin",
 		]],
 		["family.js", family, ["DESCENDANT_KINDS", "gatherDescendants", "inspectFamily"]],
-		["remove-session.js", removeSession, ["locateDirectory", "removeSession"]],
+		["remove-session.js", removeSession, ["directoryFromSnapshot", "removeSession"]],
 		["trash-ops.js", trashOps, [
 			"REASON_MANUAL", "REASON_HANDOFF", "REASON_ADOPT", "isArchived", "isPinned",
 			"computeExpireAt", "moveToTrash", "completePending", "cancelPending", "adopt",

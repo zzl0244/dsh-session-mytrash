@@ -61,9 +61,11 @@ function fakeCtx(options = {}) {
 			if (name === "sessionPersistence") return {
 				async stat(id) {
 					const row = sessions.find((item) => item.id === id);
-					return row === undefined ? undefined : { header: row };
+					return row === undefined ? undefined : {
+						header: row,
+						location: { kind: "jsonl", path: join(home, "sessions", row.id, "log.jsonl") },
+					};
 				},
-				locate(header) { return { path: join(home, "sessions", header.id, "log.jsonl") }; },
 			};
 			if (name === "sessionQuery") return {
 				async readTitleSnapshots(ids) {
@@ -207,9 +209,11 @@ test("R-04 · 后代删失败时父会话必须保留（下一轮才能重试）
 				async stat(id) {
 					if (id === "child") throw new Error("磁盘故障");
 					const row = ctx.sessions.find((item) => item.id === id);
-					return row === undefined ? undefined : { header: row };
+					return row === undefined ? undefined : {
+						header: row,
+						location: { kind: "jsonl", path: join(ctx.home, "sessions", row.id, "log.jsonl") },
+					};
 				},
-				locate(header) { return { path: join(ctx.home, "sessions", header.id, "log.jsonl") }; },
 			};
 		}
 		return originalGet(name);

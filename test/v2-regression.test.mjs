@@ -88,9 +88,11 @@ function fakeCtx(options = {}) {
 			if (name === "sessionPersistence") return {
 				async stat(id) {
 					const row = sessions.find((item) => item.id === id);
-					return row === undefined ? undefined : { header: row };
+					return row === undefined ? undefined : {
+						header: row,
+						location: { kind: "jsonl", path: join(home, "sessions", row.id, "log.jsonl") },
+					};
 				},
-				locate(header) { return { path: join(home, "sessions", header.id, "log.jsonl") }; },
 			};
 			if (name === "sessionQuery") return {
 				async readTitleSnapshots(ids) {
@@ -442,13 +444,12 @@ test("G9 · 损坏台账先备份再返回空账本", async () => {
 
 // ───────────────────────── G10 删除链 fail-fast ─────────────────────────
 
-test("G10 · locate 失败时不动任何状态、不发 emit", async () => {
+test("G10 · stat().location 缺失时不动任何状态、不发 emit", async () => {
 	const ctx = fakeCtx({ sessions: [{ id: "s1", cwd: "/tmp/p" }] });
 	const originalGet = ctx.get;
 	ctx.get = (name) => {
 		if (name === "sessionPersistence") return {
 			async stat() { return { header: { id: "s1", cwd: "/tmp/p" } }; },
-			locate() { throw new Error("cannot locate"); },
 		};
 		return originalGet(name);
 	};
@@ -479,6 +480,48 @@ test("G10b · live 会话删除后保留归档标记，不落进未分组；非 
 	assert.equal(coldReport.removed, true);
 	assert.equal(coldCtx.archived.has("s2"), false, "非 live 会话照常从归档集合移除");
 	assert.equal(coldReport.liveRetained, false);
+});
+
+test("G10d · 记录已不存在时用台账 artifactDirectory 清残留目录（不依赖私有 locate）", async () => {
+	const ctx = fakeCtx({ sessions: [{ id: "s1", cwd: "/tmp/p" }] });
+	const originalGet = ctx.get;
+	ctx.get = (name) => {
+		if (name === "sessionPersistence") return {
+			async stat() { return undefined; },
+		};
+		return originalGet(name);
+	};
+	const report = await removeSession(ctx, "s1", { cwd: "/tmp/p", artifactDirectory: ctx.dirs.s1 });
+	assert.equal(report.removed, true);
+	assert.equal(report.reason, "ok");
+	assert.equal(existsSync(ctx.dirs.s1), false, "残留目录必须清掉");
+	assert.equal(ctx.emitted.length, 1, "必须 emit api-session/removed");
+});
+
+test("G10e · 台账目录名与会话 id 不符时拒绝删除", async () => {
+	const ctx = fakeCtx({ sessions: [{ id: "s1", cwd: "/tmp/p" }] });
+	const originalGet = ctx.get;
+	ctx.get = (name) => {
+		if (name === "sessionPersistence") return {
+			async stat() { return undefined; },
+		};
+		return originalGet(name);
+	};
+	const wrong = join(ctx.home, "sessions", "other-session");
+	mkdirSync(wrong, { recursive: true });
+	writeFileSync(join(wrong, "log.jsonl"), "", "utf8");
+	const report = await removeSession(ctx, "s1", { artifactDirectory: wrong });
+	assert.equal(report.removed, false);
+	assert.equal(report.reason, "not-found");
+	assert.ok(existsSync(wrong), "目录名不匹配时绝不能删");
+});
+
+test("G10f · 入站时把 stat().location 的会话目录写入台账（artifactDirectory）", async () => {
+	const ctx = fakeCtx({ sessions: [{ id: "s1", cwd: "/tmp/p" }] });
+	const result = await moveToTrash(ctx, { sessionId: "s1" });
+	assert.equal(result.ok, true);
+	const ledger = readLedger();
+	assert.equal(ledger.entries.s1.artifactDirectory, ctx.dirs.s1);
 });
 
 test("G10c · 删除会话时关闭它拥有的终端", async () => {
